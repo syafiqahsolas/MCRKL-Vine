@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCR Zine — The Black Parade Kuala Lumpur Scrapbook</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <strong>Simulation Mode (Kuala Lumpur):</strong> Previewing KL sample entries &amp; local 2-page submissions. Set <code>DEMO_MODE = false</code> in <code>app.js</code> when ready for Firebase.
+  </div>
+
+  <!-- ============ HEADER + TABLE OF CONTENTS ============ -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <h1 class="site-title">MCR ZINE</h1>
+      <p class="site-subtitle">the black parade • kuala lumpur fan scrapbook</p>
+      <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">
+        Program <span class="toc-toggle-icon">▾</span>
+      </button>
+    </div>
+
+    <nav class="toc-nav" id="tocNav" aria-label="Table of contents">
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#fan-project" data-scroll="fan-project">🚩 Fan Project</a></li>
+        <li><a class="toc-link" href="#chapter-freebies" data-scroll="chapter-freebies">🎁 Freebies</a></li>
+        <li><a class="toc-link" href="#chapter-preshow" data-scroll="chapter-preshow">🎟️ Pre-Show</a></li>
+        <li><a class="toc-link" href="#chapter-mainset" data-scroll="chapter-mainset">🥁 Main Setlist</a></li>
+        <li><a class="toc-link" href="#chapter-encore" data-scroll="chapter-encore">🕯️ Encore &amp; Post-Show</a></li>
+        <li><a class="toc-link" href="#chapter-memories" data-scroll="chapter-memories">💌 Memories &amp; Notes</a></li>
+        <li><a class="toc-link toc-link-accent" href="#" id="tocSubmitLink">✍️ Add Your Page</a></li>
+        <li><a class="toc-link" href="#comments" data-scroll="comments">💬 Guestbook</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ FAN PROJECT ============ -->
+    <section id="fan-project" class="fan-project-section">
+      <h2 class="section-heading">The Black Parade — Kuala Lumpur Zine</h2>
+      <p class="muted" style="margin-bottom: 1.25rem;">
+        A community keepsake made by KL Killjoys—collecting bracelet trades, queue stories, full-album parade moments, and the LRT ride home after the final encore.
+      </p>
+
+      <div class="fan-project-grid">
+        <div>
+          <h3>🚩 KL Parade Banner &amp; Light Plan</h3>
+          <p>
+            During <em>Welcome to the Black Parade</em> and <em>Famous Last Words</em>, hold up your gold-and-crimson KL project card with your phone light behind it so the whole hall glows like a marching line.
+          </p>
+        </div>
+
+        <div>
+          <h3>✨ How to Join In</h3>
+          <ol class="fan-project-steps">
+            <li>Pick up a KL project card or freebie bracelet at the pre-show meetup spot.</li>
+            <li>Raise your card when the marching snare kicks in.</li>
+            <li>Snap a photo or write a note and add up to 2 pages below!</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="subsection-heading">KL Fan Project Highlights</h3>
+      <div class="entries-grid" id="grid-fanproject"></div>
+    </section>
+
+    <!-- ============ FILTER + SORT BAR ============ -->
+    <section id="entries-section" class="entries-section">
+      <div class="controls-bar">
+        <div class="filter-group" id="filterGroup" role="group" aria-label="Filter entries">
+          <button class="filter-btn is-active" data-filter="all">All Pages</button>
+          <button class="filter-btn" data-filter="chapter:fanproject">Fan Project</button>
+          <button class="filter-btn" data-filter="chapter:freebies">Freebies</button>
+          <button class="filter-btn" data-filter="chapter:preshow">Pre-Show</button>
+          <button class="filter-btn" data-filter="chapter:mainset">Main Setlist</button>
+          <button class="filter-btn" data-filter="chapter:encore">Encore</button>
+          <button class="filter-btn" data-filter="chapter:memories">Memories</button>
+          <button class="filter-btn" data-filter="media:photo">📷 Photos</button>
+          <button class="filter-btn" data-filter="media:video">🎥 Videos</button>
+          <button class="filter-btn" data-filter="media:note">📝 Notes</button>
+        </div>
+
+        <div class="sort-group">
+          <label for="sortToggle" class="sort-label">Order:</label>
+          <select id="sortToggle" class="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="entries-status" id="entriesStatus">Loading Kuala Lumpur scrapbook pages…</p>
+
+      <div class="chapter-block" id="chapter-freebies" data-chapter="freebies">
+        <h2 class="chapter-heading">🎁 Freebies &amp; Trades</h2>
+        <div class="entries-grid" id="grid-freebies"></div>
+      </div>
+
+      <div class="chapter-block" id="chapter-preshow" data-chapter="preshow">
+        <h2 class="chapter-heading">🎟️ Pre-Show &amp; Queue</h2>
+        <div class="entries-grid" id="grid-preshow"></div>
+      </div>
+
+      <div class="chapter-block" id="chapter-mainset" data-chapter="mainset">
+        <h2 class="chapter-heading">🥁 Main Setlist</h2>
+        <div class="entries-grid" id="grid-mainset"></div>
+      </div>
+
+      <div class="chapter-block" id="chapter-encore" data-chapter="encore">
+        <h2 class="chapter-heading">🕯️ Encore &amp; Post-Show</h2>
+        <div class="entries-grid" id="grid-encore"></div>
+      </div>
+
+      <div class="chapter-block" id="chapter-memories" data-chapter="memories">
+        <h2 class="chapter-heading">💌 Memories &amp; Notes</h2>
+        <div class="entries-grid" id="grid-memories"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMMENTS / GUESTBOOK ============ -->
+    <section id="comments" class="comments-section">
+      <h2 class="section-heading">💬 KL Parade Guestbook</h2>
+      <p class="muted">Shout out the fans you queued with, share your section/row, or leave a note for the KL zine crew.</p>
+      <div id="giscus-container" class="giscus-container">
+        <!-- Drop your Giscus script tag here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ SUBMISSION MODAL ============ -->
+  <div class="modal-overlay" id="submitModalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+      <button class="modal-close" id="submitModalClose" aria-label="Close form">×</button>
+      <h2 id="submitModalTitle">Add your KL zine page ✍️</h2>
+      <p class="field-hint">Up to 2 pages per submission. Each page can have its own chapters, photos, video, and story.</p>
+
+      <form id="entryForm" class="entry-form">
+        <label class="field">
+          <span class="field-label">Name or social handle <span class="required">*</span></span>
+          <input type="text" id="fieldAuthor" name="author" required maxlength="60" placeholder="@parade_kid_kl" />
+        </label>
+
+        <div id="pagesContainer"></div>
+
+        <button type="button" class="add-page-btn" id="addPageBtn">+ Add another page (Page 2)</button>
+
+        <p class="form-error" id="formError" hidden></p>
+        <p class="form-success" id="formSuccess" hidden>Your page(s) were added! (In Simulation Mode they appear right away.)</p>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit entry</button>
+        <p class="field-hint" style="text-align: center;">In live Firebase mode, entries are reviewed before publishing.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable template for one "page" block -->
+  <template id="pageBlockTemplate">
+    <fieldset class="page-block">
+      <legend class="page-block-legend">
+        Page <span class="page-number"></span>
+        <button type="button" class="remove-page-btn" aria-label="Remove this page">Remove</button>
+      </legend>
+
+      <div class="field">
+        <span class="field-label">Categories <span class="required">*</span></span>
+        <div class="chapter-checkboxes">
+          <label><input type="checkbox" value="fanproject" /> Fan Project</label>
+          <label><input type="checkbox" value="freebies" /> Freebies</label>
+          <label><input type="checkbox" value="preshow" /> Pre-Show</label>
+          <label><input type="checkbox" value="mainset" /> Main Setlist</label>
+          <label><input type="checkbox" value="encore" /> Encore &amp; Post-Show</label>
+          <label><input type="checkbox" value="memories" /> Memories &amp; Notes</label>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Song or moment tag</span>
+        <input type="text" class="field-momentTag" maxlength="80" placeholder="e.g. KL • Helena, bracelet swap, barricade" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Journal entry / story</span>
+        <textarea class="field-story" rows="4" maxlength="2000" placeholder="Tell it like a zine entry…"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Photo(s)</span>
+        <input type="file" class="field-photos" accept="image/*" multiple />
+        <span class="field-hint">Compressed to WebP in your browser before upload.</span>
+      </label>
+      <div class="photo-preview-row"></div>
+
+      <label class="field">
+        <span class="field-label">Fancam / video link</span>
+        <input type="url" class="field-videoUrl" placeholder="YouTube, TikTok, Instagram, or Drive link" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">...or upload a short clip instead</span>
+        <input type="file" class="field-videoFile" accept="video/*" />
+        <span class="field-hint">Up to ~15 seconds. Compressed in your browser before upload.</span>
+      </label>
+      <p class="field-hint video-status" hidden></p>
+      <video class="video-preview" controls playsinline hidden></video>
+      <p class="field-error video-error" hidden></p>
+    </fieldset>
+  </template>
+
+  <button class="fab" id="fabSubmit" aria-label="Add your entry">✍️ Add Page</button>
+
+  <footer class="site-footer">
+    <p>Made by fans, for fans • The Black Parade Kuala Lumpur Zine. Not affiliated with My Chemical Romance.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
