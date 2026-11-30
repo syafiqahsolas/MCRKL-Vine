@@ -1,3 +1,4 @@
+
 // ==========================================================
 // MCR ZINE — app.js (The Black Parade — Kuala Lumpur)
 // Vanilla JS + Firebase v10+ modular SDK + Simulation Mode
